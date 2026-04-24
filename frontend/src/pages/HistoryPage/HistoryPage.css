@@ -1,0 +1,96 @@
+.history-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.history-page__list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.history-page__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.history-page__info {
+    flex: 1;
+}
+
+.history-page__file-name {
+    margin: 0 0 10px;
+    font-size: 20px;
+    color: #1f3440;
+}
+
+.history-page__meta {
+    margin: 0 0 8px;
+    color: #607680;
+    line-height: 1.5;
+}
+
+.history-page__result {
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.history-page__score {
+    margin: 0;
+    color: #1f3440;
+}
+
+.history-page__decision {
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.history-page__decision--принять {
+    background-color: #e3f1ea;
+    color: #2b6a49;
+}
+
+.history-page__decision--доработать {
+    background-color: #fff1da;
+    color: #8a6200;
+}
+
+.history-page__decision--отклонить {
+    background-color: #fde7e7;
+    color: #8a3a3a;
+}
+
+.history-page__error {
+    margin: 0;
+    color: #b42318;
+}
+
+.history-page__empty {
+    margin: 0;
+    color: #607680;
+}
+
+@media (max-width: 768px) {
+    .history-page__item {
+        flex-direction: column;
+    }
+
+    .history-page__result {
+        min-width: auto;
+        width: 100%;
+    }
+}
+
+.history-page__actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}

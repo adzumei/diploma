@@ -1,0 +1,118 @@
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: linear-gradient(180deg, #f6fafb 0%, #eef4f6 100%);
+}
+
+.login-page__card {
+    width: 100%;
+    max-width: 980px;
+    padding: 32px;
+}
+
+.login-page__content {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: 32px;
+    align-items: center;
+}
+
+.login-page__label {
+    margin: 0 0 10px;
+    color: #6b8088;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.login-page__title {
+    margin: 0 0 16px;
+    color: #1f3440;
+    font-size: 36px;
+    line-height: 1.2;
+}
+
+.login-page__description {
+    margin: 0;
+    color: #607680;
+    line-height: 1.7;
+}
+
+.login-page__form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background-color: #f8fbfc;
+    border: 1px solid #e6edf0;
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.login-page__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.login-page__field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #324952;
+}
+
+.login-page__field input {
+    height: 46px;
+    border: 1px solid #d9e4e8;
+    border-radius: 12px;
+    padding: 0 14px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.login-page__field input:focus {
+    border-color: #4f6d7a;
+}
+
+@media (max-width: 768px) {
+    .login-page__content {
+        grid-template-columns: 1fr;
+    }
+
+    .login-page__title {
+        font-size: 28px;
+    }
+}
+
+.login-page__error {
+    margin: 0;
+    color: #b42318;
+    font-size: 14px;
+}
+
+.login-page__bottom-text {
+    margin: 0;
+    color: #607680;
+    font-size: 14px;
+}
+
+.login-page__bottom-text a {
+    color: #4f6d7a;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-page__forgot-password {
+    margin: -4px 0 0;
+    font-size: 14px;
+}
+
+.login-page__forgot-password a {
+    color: #4f6d7a;
+    text-decoration: none;
+    font-weight: 600;
+}

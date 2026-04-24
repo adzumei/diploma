@@ -1,0 +1,44 @@
+.home-page {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.home-page__hero {
+    background: linear-gradient(180deg, #f8fbfc 0%, #eef4f6 100%);
+    border: 1px solid #e4ecef;
+    border-radius: 24px;
+    padding: 32px;
+}
+
+.home-page__actions {
+    margin-top: 20px;
+}
+
+.home-page__section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.home-page__section-title {
+    margin: 0;
+    font-size: 24px;
+    color: #1f3440;
+}
+
+.home-page__features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+@media (max-width: 768px) {
+    .home-page__hero {
+        padding: 24px;
+    }
+
+    .home-page__features {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,65 @@
+.final-conclusion__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.final-conclusion__title {
+    margin: 0 0 10px;
+    font-size: 24px;
+    color: #1f3440;
+}
+
+.final-conclusion__summary {
+    margin: 0;
+    color: #607680;
+    line-height: 1.6;
+    max-width: 760px;
+}
+
+.final-conclusion__stats {
+    min-width: 170px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.final-conclusion__score {
+    font-size: 24px;
+    font-weight: 700;
+    color: #24424d;
+}
+
+.final-conclusion__status {
+    display: inline-flex;
+    justify-content: center;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+.final-conclusion__status--принять {
+    background-color: #e3f1ea;
+    color: #2b6a49;
+}
+
+.final-conclusion__status--доработать {
+    background-color: #fff1da;
+    color: #8a6200;
+}
+
+.final-conclusion__status--отклонить {
+    background-color: #fde7e7;
+    color: #8a3a3a;
+}
+
+@media (max-width: 768px) {
+    .final-conclusion__top {
+        flex-direction: column;
+    }
+
+    .final-conclusion__stats {
+        min-width: auto;
+    }
+}

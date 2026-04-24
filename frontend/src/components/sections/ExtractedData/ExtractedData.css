@@ -1,0 +1,32 @@
+.extracted-data {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.extracted-data__title {
+    margin: 0 0 12px;
+    font-size: 18px;
+    color: #1f3440;
+}
+
+.extracted-data__list {
+    margin: 0;
+    padding-left: 18px;
+    color: #607680;
+}
+
+.extracted-data__item {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.extracted-data__item:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .extracted-data {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,78 @@
+.recent-analyses__title {
+    margin: 0 0 18px;
+    font-size: 22px;
+    color: #1f3440;
+}
+
+.recent-analyses__list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.recent-analyses__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid #edf2f4;
+}
+
+.recent-analyses__item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.recent-analyses__file {
+    margin: 0 0 6px;
+    font-weight: 600;
+    color: #253b46;
+}
+
+.recent-analyses__date {
+    margin: 0;
+    color: #70848d;
+    font-size: 14px;
+}
+
+.recent-analyses__meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.recent-analyses__score {
+    font-weight: 600;
+    color: #3a5663;
+}
+
+.recent-analyses__status {
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.recent-analyses__status--принять {
+    background-color: #e3f1ea;
+    color: #2b6a49;
+}
+
+.recent-analyses__status--доработать {
+    background-color: #fff1da;
+    color: #8a6200;
+}
+
+.recent-analyses__status--отклонить {
+    background-color: #fde7e7;
+    color: #8a3a3a;
+}
+
+@media (max-width: 640px) {
+    .recent-analyses__item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

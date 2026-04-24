@@ -1,0 +1,28 @@
+.page-title {
+    margin-bottom: 24px;
+}
+
+.page-title__heading {
+    margin: 0 0 8px;
+    font-size: 32px;
+    line-height: 1.2;
+    color: #1f3440;
+}
+
+.page-title__subtitle {
+    margin: 0;
+    max-width: 760px;
+    color: #5f7680;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .page-title__heading {
+        font-size: 26px;
+    }
+
+    .page-title__subtitle {
+        font-size: 15px;
+    }
+}

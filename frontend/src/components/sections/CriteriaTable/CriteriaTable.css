@@ -1,0 +1,37 @@
+.criteria-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e3eaee;
+    border-radius: 16px;
+    background-color: #ffffff;
+}
+
+.criteria-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+}
+
+.criteria-table th,
+.criteria-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #edf2f4;
+    vertical-align: top;
+}
+
+.criteria-table th {
+    background-color: #f3f7f8;
+    color: #27414c;
+    font-size: 14px;
+}
+
+.criteria-table td {
+    color: #5f7680;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.criteria-table tbody tr:hover {
+    background-color: #fafcfd;
+}
