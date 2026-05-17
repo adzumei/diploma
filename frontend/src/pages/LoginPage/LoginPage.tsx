@@ -36,7 +36,7 @@ const LoginPage = () => {
 
             const response = await axiosInstance.post<AuthResponse>('/auth/login', form);
 
-            login(response.data.access_token, response.data.user);
+            login(response.data.access_token, response.data.refresh_token, response.data.user);
             navigate('/');
         } catch (e: unknown) {
             console.error(e);

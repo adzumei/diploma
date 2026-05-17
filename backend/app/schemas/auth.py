@@ -12,17 +12,13 @@ class LoginRequest(BaseModel):
     password: str = Field(..., min_length=6, max_length=100)
 
 
-class ForgotPasswordRequest(BaseModel):
-    email: EmailStr
-
-
-class ResetPasswordRequest(BaseModel):
-    token: str
-    newPassword: str = Field(..., min_length=6, max_length=100)
+class RefreshTokenRequest(BaseModel):
+    refreshToken: str
 
 
 class TokenResponse(BaseModel):
     access_token: str
+    refresh_token: str
     token_type: str
 
 

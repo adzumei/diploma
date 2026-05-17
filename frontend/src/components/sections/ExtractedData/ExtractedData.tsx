@@ -1,13 +1,13 @@
 import Card from '../../ui/Card/Card';
 import './ExtractedData.css';
-import type { AnalysisResult } from '../../../types/analysis';
+import type { ExtractedData as ExtractedDataType } from '../../../types/analysis';
 
 interface Props {
-    extractedData: AnalysisResult['extractedData'];
+    extractedData: ExtractedDataType;
 }
 
 const ExtractedData = ({ extractedData }: Props) => {
-    const sections = [
+    const sections: { title: string; items: string[] }[] = [
         { title: 'Цели', items: extractedData.goals },
         { title: 'Задачи', items: extractedData.tasks },
         { title: 'Показатели', items: extractedData.indicators },

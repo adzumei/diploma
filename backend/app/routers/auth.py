@@ -1,22 +1,24 @@
-from datetime import datetime
+from bson import ObjectId
 from fastapi import APIRouter, HTTPException, Depends
+from jose import JWTError, jwt
+import os
+from dotenv import load_dotenv
 
 from app.config.db import users_collection
 from app.models.user_model import create_user_data
-from app.schemas.auth import (
-    RegisterRequest,
-    LoginRequest,
-    ForgotPasswordRequest,
-    ResetPasswordRequest,
-)
+from app.schemas.auth import RegisterRequest, LoginRequest, RefreshTokenRequest
 from app.services.auth_service import (
     hash_password,
     verify_password,
     create_access_token,
-    create_reset_token,
-    create_reset_token_expiration,
+    create_refresh_token,
 )
 from app.dependencies.auth import get_current_user
+
+load_dotenv()
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+ALGORITHM = os.getenv("ALGORITHM")
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -39,10 +41,12 @@ def register_user(data: RegisterRequest):
     result = users_collection.insert_one(user_data)
     user_id = str(result.inserted_id)
 
-    token = create_access_token(user_id=user_id, email=data.email.lower())
+    access_token = create_access_token(user_id=user_id, email=data.email.lower())
+    refresh_token = create_refresh_token(user_id=user_id, email=data.email.lower())
 
     return {
-        "access_token": token,
+        "access_token": access_token,
+        "refresh_token": refresh_token,
         "token_type": "bearer",
         "user": {
             "id": user_id,
@@ -63,13 +67,19 @@ def login_user(data: LoginRequest):
     if not verify_password(data.password, user["hashedPassword"]):
         raise HTTPException(status_code=400, detail="Неверный email или пароль")
 
-    token = create_access_token(
+    access_token = create_access_token(
+        user_id=str(user["_id"]),
+        email=user["email"]
+    )
+
+    refresh_token = create_refresh_token(
         user_id=str(user["_id"]),
         email=user["email"]
     )
 
     return {
-        "access_token": token,
+        "access_token": access_token,
+        "refresh_token": refresh_token,
         "token_type": "bearer",
         "user": {
             "id": str(user["_id"]),
@@ -80,58 +90,39 @@ def login_user(data: LoginRequest):
     }
 
 
-@router.post("/forgot-password")
-def forgot_password(data: ForgotPasswordRequest):
-    user = users_collection.find_one({"email": data.email.lower()})
+@router.post("/refresh")
+def refresh_access_token(data: RefreshTokenRequest):
+    try:
+        payload = jwt.decode(data.refreshToken, SECRET_KEY, algorithms=[ALGORITHM])
 
-    if not user:
-        raise HTTPException(status_code=404, detail="Пользователь с таким email не найден")
+        token_type = payload.get("type")
 
-    reset_token = create_reset_token()
-    reset_token_expires_at = create_reset_token_expiration()
+        if token_type != "refresh":
+            raise HTTPException(status_code=401, detail="Недействительный тип токена")
 
-    users_collection.update_one(
-        {"_id": user["_id"]},
-        {
-            "$set": {
-                "resetToken": reset_token,
-                "resetTokenExpiresAt": reset_token_expires_at
-            }
+        user_id = payload.get("sub")
+        email = payload.get("email")
+
+        if not user_id or not email:
+            raise HTTPException(status_code=401, detail="Недействительный refresh token")
+
+        user = users_collection.find_one({"_id": ObjectId(user_id)})
+
+        if not user:
+            raise HTTPException(status_code=401, detail="Пользователь не найден")
+
+        new_access_token = create_access_token(
+            user_id=str(user["_id"]),
+            email=user["email"]
+        )
+
+        return {
+            "access_token": new_access_token,
+            "token_type": "bearer"
         }
-    )
 
-    return {
-        "message": "Токен для сброса пароля создан",
-        "resetToken": reset_token
-    }
-
-
-@router.post("/reset-password")
-def reset_password(data: ResetPasswordRequest):
-    user = users_collection.find_one({"resetToken": data.token})
-
-    if not user:
-        raise HTTPException(status_code=400, detail="Недействительный токен сброса")
-
-    expires_at = user.get("resetTokenExpiresAt")
-
-    if not expires_at or expires_at < datetime.utcnow():
-        raise HTTPException(status_code=400, detail="Срок действия токена истек")
-
-    new_hashed_password = hash_password(data.newPassword)
-
-    users_collection.update_one(
-        {"_id": user["_id"]},
-        {
-            "$set": {
-                "hashedPassword": new_hashed_password,
-                "resetToken": None,
-                "resetTokenExpiresAt": None
-            }
-        }
-    )
-
-    return {"message": "Пароль успешно обновлен"}
+    except JWTError:
+        raise HTTPException(status_code=401, detail="Refresh token истек или недействителен")
 
 
 @router.get("/me")

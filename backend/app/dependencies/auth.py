@@ -20,6 +20,11 @@ def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(securit
 
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+
+        token_type = payload.get("type")
+        if token_type != "access":
+            raise HTTPException(status_code=401, detail="Недействительный тип токена")
+
         user_id = payload.get("sub")
 
         if not user_id:
