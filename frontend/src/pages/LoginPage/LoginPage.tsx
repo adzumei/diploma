@@ -1,12 +1,14 @@
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { GoogleLogin } from '@react-oauth/google';
+import axios from 'axios';
+
 import axiosInstance from '../../api/axiosInstance';
 import Button from '../../components/ui/Button/Button';
 import Card from '../../components/ui/Card/Card';
 import { useAuth } from '../../context/AuthContext';
 import type { AuthResponse, LoginRequest } from '../../types/auth';
 import './LoginPage.css';
-import axios from 'axios';
 
 const LoginPage = () => {
     const navigate = useNavigate();
@@ -22,10 +24,10 @@ const LoginPage = () => {
     const changeForm = (event: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = event.target;
 
-        setForm((prevState) => ({
-            ...prevState,
+        setForm({
+            ...form,
             [name]: value,
-        }));
+        });
     };
 
     const submitForm = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -36,7 +38,12 @@ const LoginPage = () => {
 
             const response = await axiosInstance.post<AuthResponse>('/auth/login', form);
 
-            login(response.data.access_token, response.data.refresh_token, response.data.user);
+            login(
+                response.data.access_token,
+                response.data.refresh_token,
+                response.data.user,
+            );
+
             navigate('/');
         } catch (e: unknown) {
             console.error(e);
@@ -49,11 +56,32 @@ const LoginPage = () => {
                 } else if (status === 422) {
                     setError('Проверьте корректность email и пароля.');
                 } else {
-                    setError('Ошибка сервера');
+                    setError('Не удалось выполнить вход');
                 }
             } else {
                 setError('Неизвестная ошибка');
             }
+        }
+    };
+
+    const loginWithGoogle = async (credential: string) => {
+        try {
+            setError('');
+
+            const response = await axiosInstance.post<AuthResponse>('/auth/google', {
+                credential,
+            });
+
+            login(
+                response.data.access_token,
+                response.data.refresh_token,
+                response.data.user,
+            );
+
+            navigate('/');
+        } catch (e: unknown) {
+            console.error(e);
+            setError('Не удалось войти через Google');
         }
     };
 
@@ -95,14 +123,28 @@ const LoginPage = () => {
                             />
                         </div>
 
-                        {error && <p className="login-page__error">{error}</p>}
                         <p className="login-page__forgot-password">
                             <Link to="/forgot-password">Забыли пароль?</Link>
                         </p>
 
+                        {error && <p className="login-page__error">{error}</p>}
+
                         <Button type="submit" fullWidth>
                             Войти
                         </Button>
+
+                        <div className="login-page__divider">или</div>
+
+                        <GoogleLogin
+                            onSuccess={(credentialResponse) => {
+                                if (credentialResponse.credential) {
+                                    void loginWithGoogle(credentialResponse.credential);
+                                }
+                            }}
+                            onError={() => {
+                                setError('Ошибка авторизации через Google');
+                            }}
+                        />
 
                         <p className="login-page__bottom-text">
                             Нет аккаунта? <Link to="/register">Зарегистрироваться</Link>

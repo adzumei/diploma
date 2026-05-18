@@ -11,6 +11,9 @@ import ReportPage from '../pages/ReportPage/ReportPage';
 import NotFoundPage from '../pages/NotFoundPage/NotFoundPage';
 import ProtectedRoute from '../components/auth/ProtectedRoute';
 import { useAuth } from '../context/AuthContext';
+import VerifyEmailPage from '../pages/VerifyEmailPage/VerifyEmailPage';
+import VerifyResetCodePage from '../pages/VerifyResetCodePage/VerifyResetCodePage';
+import PasswordResetSuccessPage from '../pages/PasswordResetSuccessPage/PasswordResetSuccessPage';
 
 const AppRouter = () => {
     const { isAuthenticated } = useAuth();
@@ -91,9 +94,30 @@ const AppRouter = () => {
                     </ProtectedRoute>
                 }
             />
+            <Route
+                path="/verify-email"
+                element={isAuthenticated ? <Navigate to="/" replace /> : <VerifyEmailPage />}
+            />
+            <Route
+                path="/verify-reset-code"
+                element={
+                    isAuthenticated
+                        ? <Navigate to="/" replace />
+                        : <VerifyResetCodePage />
+                }
+            />
+            <Route
+                path="/password-reset-success"
+                element={
+                    isAuthenticated
+                        ? <Navigate to="/" replace />
+                        : <PasswordResetSuccessPage />
+                }
+            />
 
             <Route path="/home" element={<Navigate to="/" replace />} />
             <Route path="*" element={<NotFoundPage />} />
+
         </Routes>
     );
 };

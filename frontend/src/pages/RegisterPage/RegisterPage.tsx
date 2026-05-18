@@ -1,17 +1,15 @@
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import axios from 'axios';
+
 import axiosInstance from '../../api/axiosInstance';
 import Button from '../../components/ui/Button/Button';
 import Card from '../../components/ui/Card/Card';
-import { useAuth } from '../../context/AuthContext';
-import type { AuthResponse, RegisterRequest } from '../../types/auth';
+import type { RegisterRequest, RegisterResponse } from '../../types/auth';
 import './RegisterPage.css';
-import axios, { AxiosError } from 'axios';
-
 
 const RegisterPage = () => {
     const navigate = useNavigate();
-    const { login } = useAuth();
 
     const [form, setForm] = useState<RegisterRequest>({
         fullName: '',
@@ -24,10 +22,10 @@ const RegisterPage = () => {
     const changeForm = (event: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = event.target;
 
-        setForm((prevState) => ({
-            ...prevState,
+        setForm({
+            ...form,
             [name]: value,
-        }));
+        });
     };
 
     const submitForm = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -36,22 +34,21 @@ const RegisterPage = () => {
         try {
             setError('');
 
-            const response = await axiosInstance.post<AuthResponse>('/auth/register', form);
+            const response = await axiosInstance.post<RegisterResponse>('/auth/register', form);
 
-            login(response.data.access_token, response.data.refresh_token, response.data.user);
-            navigate('/');
+            navigate(`/verify-email?email=${response.data.email}`);
         } catch (e: unknown) {
             console.error(e);
 
             if (axios.isAxiosError(e)) {
-                const error = e as AxiosError<{ detail?: string }>;
+                const status = e.response?.status;
 
-                if (error.response?.status === 400) {
-                    setError(error.response.data?.detail || 'Пользователь с таким email уже существует');
-                } else if (error.response?.status === 422) {
-                    setError('Проверьте корректность ФИО, email и пароля. Пароль должен быть не меньше 6 символов.');
+                if (status === 400) {
+                    setError(e.response?.data?.detail || 'Пользователь с таким email уже существует');
+                } else if (status === 422) {
+                    setError('Проверьте корректность ФИО, email и пароля.');
                 } else {
-                    setError('Ошибка сервера');
+                    setError('Не удалось зарегистрироваться');
                 }
             } else {
                 setError('Неизвестная ошибка');

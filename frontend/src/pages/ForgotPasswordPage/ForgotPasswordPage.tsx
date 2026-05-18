@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+
 import axiosInstance from '../../api/axiosInstance';
 import Button from '../../components/ui/Button/Button';
 import Card from '../../components/ui/Card/Card';
@@ -20,10 +21,10 @@ const ForgotPasswordPage = () => {
     const changeForm = (event: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = event.target;
 
-        setForm((prevState) => ({
-            ...prevState,
+        setForm({
+            ...form,
             [name]: value,
-        }));
+        });
     };
 
     const submitForm = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -35,14 +36,12 @@ const ForgotPasswordPage = () => {
 
             const response = await axiosInstance.post<ForgotPasswordResponse>(
                 '/auth/forgot-password',
-                form
+                form,
             );
 
-            setInfo('Токен создан. Сейчас вы будете перенаправлены на страницу сброса пароля.');
+            setInfo(response.data.message);
 
-            setTimeout(() => {
-                navigate(`/reset-password?token=${response.data.resetToken}`);
-            }, 1000);
+            navigate(`/verify-reset-code?email=${response.data.email}`);
         } catch (e: unknown) {
             console.error(e);
 
@@ -51,10 +50,12 @@ const ForgotPasswordPage = () => {
 
                 if (status === 404) {
                     setError('Пользователь с таким email не найден');
+                } else if (status === 400) {
+                    setError(e.response?.data?.detail || 'Не удалось отправить код');
                 } else if (status === 422) {
                     setError('Введите корректный email');
                 } else {
-                    setError('Не удалось создать токен для сброса пароля');
+                    setError('Не удалось отправить код для сброса пароля');
                 }
             } else {
                 setError('Неизвестная ошибка');
@@ -69,7 +70,7 @@ const ForgotPasswordPage = () => {
                     <div className="forgot-password-page__info">
                         <h1 className="forgot-password-page__title">Восстановление пароля</h1>
                         <p className="forgot-password-page__description">
-                            Введите email, чтобы создать токен для сброса пароля.
+                            Введите email, и мы отправим код для сброса пароля.
                         </p>
                     </div>
 
@@ -91,7 +92,7 @@ const ForgotPasswordPage = () => {
                         {info && <p className="forgot-password-page__info-text">{info}</p>}
 
                         <Button type="submit" fullWidth>
-                            Продолжить
+                            Отправить код
                         </Button>
 
                         <p className="forgot-password-page__bottom-text">

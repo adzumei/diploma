@@ -23,6 +23,20 @@ export interface RegisterRequest {
     password: string;
 }
 
+export interface RegisterResponse {
+    message: string;
+    email: string;
+}
+
+export interface VerifyEmailRequest {
+    email: string;
+    code: string;
+}
+
+export interface ResendVerificationCodeRequest {
+    email: string;
+}
+
 export interface LoginRequest {
     email: string;
     password: string;
@@ -34,10 +48,21 @@ export interface ForgotPasswordRequest {
 
 export interface ForgotPasswordResponse {
     message: string;
-    resetToken: string;
+    email: string;
+}
+
+export interface VerifyResetCodeRequest {
+    email: string;
+    code: string;
+}
+
+export interface VerifyResetCodeResponse {
+    message: string;
+    email: string;
 }
 
 export interface ResetPasswordRequest {
-    token: string;
+    email: string;
+    code: string;
     newPassword: string;
 }
